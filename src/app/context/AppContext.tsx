@@ -11,7 +11,7 @@ export interface Subject {
   iconPath: string;
   totalClasses: number;
   attended: number;
-  goal: number;
+  goal?: number;
   nextClass: string;
 }
 
@@ -63,6 +63,7 @@ interface AppState {
   markAttendance: (classId: string, status: "present" | "absent") => void;
   addAttendanceRecord: (subjectId: string, status: "present" | "absent") => void;
   updateSettings: (settings: Partial<AppState["settings"]>) => void;
+  importData: (data: { subjects?: Subject[]; attendanceRecords?: AttendanceRecord[]; settings?: Partial<AppState["settings"]> }) => void;
 }
 
 const AppContext = createContext<AppState | undefined>(undefined);
@@ -125,10 +126,28 @@ function loadSettings() {
 // ---------- Provider ----------
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [subjects, setSubjects] = useState<Subject[]>(initialSubjects);
-  const [attendanceRecords, setAttendanceRecords] = useState<AttendanceRecord[]>(initialRecords);
-  const [schedule] = useState<ScheduleEntry[]>(initialSchedule);
+  // Load initial data from localStorage or fallback to JSON
+  const [subjects, setSubjects] = useState<Subject[]>(() => {
+    try {
+      const saved = localStorage.getItem("attendance-subjects");
+      return saved ? JSON.parse(saved) : initialSubjects;
+    } catch {
+      return initialSubjects;
+    }
+  });
+
+  const [attendanceRecords, setAttendanceRecords] = useState<AttendanceRecord[]>(() => {
+    try {
+      const saved = localStorage.getItem("attendance-records");
+      return saved ? JSON.parse(saved) : initialRecords;
+    } catch {
+      return initialRecords;
+    }
+  });
+
+  const [schedule] = useState<ScheduleEntry[]>(initialSchedule); // Schedule is static for now
   const [todayStatuses, setTodayStatuses] = useState<Record<string, TodayClass["status"]>>({});
+
   const [settings, setSettings] = useState(() => {
     const saved = loadSettings();
     return {
@@ -149,7 +168,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }));
   }, [schedule, subjects, todayStatuses]);
 
-  // Persist settings to localStorage
+  // Persist data to localStorage
+  useEffect(() => {
+    localStorage.setItem("attendance-subjects", JSON.stringify(subjects));
+  }, [subjects]);
+
+  useEffect(() => {
+    localStorage.setItem("attendance-records", JSON.stringify(attendanceRecords));
+  }, [attendanceRecords]);
+
   useEffect(() => {
     localStorage.setItem("attendance-settings", JSON.stringify(settings));
   }, [settings]);
@@ -234,6 +261,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setSettings((prev) => ({ ...prev, ...newSettings }));
   }, []);
 
+  const importData = useCallback((data: { subjects?: Subject[]; attendanceRecords?: AttendanceRecord[]; settings?: Partial<typeof settings> }) => {
+    if (data.subjects) setSubjects(data.subjects);
+    if (data.attendanceRecords) setAttendanceRecords(data.attendanceRecords);
+    if (data.settings) setSettings((prev) => ({ ...prev, ...data.settings }));
+  }, []);
+
   return (
     <AppContext.Provider
       value={{
@@ -248,6 +281,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         markAttendance,
         addAttendanceRecord,
         updateSettings,
+        importData,
       }}
     >
       {children}

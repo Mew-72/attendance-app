@@ -1,394 +1,344 @@
 {
     "subjects": [
         {
-            "id": "1",
-            "name": "Mathematics",
+            "id": "24CSEN2011",
+            "name": "Operating Systems",
             "iconColor": "#2563EB",
             "iconBg": "#eff6ff",
-            "iconPath": "calc",
-            "totalClasses": 20,
-            "attended": 17,
+            "iconPath": "cpu",
+            "totalClasses": 25,
+            "attended": 20,
             "goal": 75,
-            "nextClass": "Mon, 9:00 AM"
+            "nextClass": "Tue, 10:00 AM"
         },
         {
-            "id": "2",
-            "name": "Physics",
-            "iconColor": "#9333EA",
-            "iconBg": "#faf5ff",
-            "iconPath": "flask",
-            "totalClasses": 20,
-            "attended": 18,
-            "goal": 75,
-            "nextClass": "Tue, 10:30 AM"
-        },
-        {
-            "id": "3",
-            "name": "Literature",
-            "iconColor": "#D97706",
-            "iconBg": "#fffbeb",
-            "iconPath": "book",
-            "totalClasses": 20,
-            "attended": 12,
-            "goal": 75,
-            "nextClass": "Wed, 1:00 PM"
-        },
-        {
-            "id": "4",
-            "name": "History",
-            "iconColor": "#059669",
-            "iconBg": "#ecfdf5",
-            "iconPath": "scroll",
-            "totalClasses": 20,
-            "attended": 15,
-            "goal": 75,
-            "nextClass": "Thu, 11:00 AM"
-        },
-        {
-            "id": "5",
-            "name": "Art",
-            "iconColor": "#DB2777",
-            "iconBg": "#fdf2f8",
-            "iconPath": "palette",
-            "totalClasses": 15,
-            "attended": 15,
+            "id": "24CSEN2011P",
+            "name": "Operating Systems Lab",
+            "iconColor": "#3B82F6",
+            "iconBg": "#eff6ff",
+            "iconPath": "cpu",
+            "totalClasses": 16,
+            "attended": 14,
             "goal": 75,
             "nextClass": "Fri, 2:00 PM"
         },
         {
-            "id": "6",
-            "name": "Physical Education",
+            "id": "24CSEN2031",
+            "name": "Database Management Systems",
+            "iconColor": "#D97706",
+            "iconBg": "#fffbeb",
+            "iconPath": "database",
+            "totalClasses": 25,
+            "attended": 23,
+            "goal": 75,
+            "nextClass": "Mon, 2:00 PM"
+        },
+        {
+            "id": "24CSEN2031P",
+            "name": "Database Management Systems Lab",
+            "iconColor": "#F59E0B",
+            "iconBg": "#fffbeb",
+            "iconPath": "database",
+            "totalClasses": 16,
+            "attended": 16,
+            "goal": 75,
+            "nextClass": "Fri, 8:00 AM"
+        },
+        {
+            "id": "24CSEN3001",
+            "name": "Design and Analysis of Algorithms",
+            "iconColor": "#059669",
+            "iconBg": "#ecfdf5",
+            "iconPath": "code",
+            "totalClasses": 25,
+            "attended": 22,
+            "goal": 75,
+            "nextClass": "Mon, 11:00 AM"
+        },
+        {
+            "id": "24CSEN3001P",
+            "name": "Design and Analysis of Algorithms Lab",
+            "iconColor": "#10B981",
+            "iconBg": "#ecfdf5",
+            "iconPath": "code",
+            "totalClasses": 14,
+            "attended": 14,
+            "goal": 75,
+            "nextClass": "Thu, 11:00 AM"
+        },
+        {
+            "id": "24CSEN3321",
+            "name": "Critical Thinking For Engineers and Scientists",
+            "iconColor": "#DB2777",
+            "iconBg": "#fdf2f8",
+            "iconPath": "brain",
+            "totalClasses": 17,
+            "attended": 15,
+            "goal": 75,
+            "nextClass": "Wed, 9:00 AM"
+        },
+        {
+            "id": "24MECH3331",
+            "name": "Introduction To Robotics",
             "iconColor": "#EA580C",
             "iconBg": "#fff7ed",
-            "iconPath": "activity",
+            "iconPath": "robot",
+            "totalClasses": 27,
+            "attended": 20,
+            "goal": 75,
+            "nextClass": "Mon, 1:00 PM"
+        },
+        {
+            "id": "CLAD1051",
+            "name": "Competence In Communication",
+            "iconColor": "#9333EA",
+            "iconBg": "#faf5ff",
+            "iconPath": "message-square",
             "totalClasses": 20,
-            "attended": 8,
+            "attended": 14,
+            "goal": 75,
+            "nextClass": "Tue, 2:00 PM"
+        },
+        {
+            "id": "ENVS1003",
+            "name": "Environmental Studies",
+            "iconColor": "#16A34A",
+            "iconBg": "#f0fdf4",
+            "iconPath": "leaf",
+            "totalClasses": 7,
+            "attended": 7,
             "goal": 75,
             "nextClass": "Mon, 3:00 PM"
+        },
+        {
+            "id": "MATH1341",
+            "name": "Calculus and Differential Equations",
+            "iconColor": "#EF4444",
+            "iconBg": "#fef2f2",
+            "iconPath": "sigma",
+            "totalClasses": 32,
+            "attended": 29,
+            "goal": 75,
+            "nextClass": "Mon, 10:00 AM"
         }
     ],
     "schedule": [
         {
             "id": "s1",
-            "subjectId": "1",
+            "subjectId": "MATH1341",
             "day": "Monday",
-            "startTime": "09:00",
-            "endTime": "10:30",
-            "room": "Room 302"
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "435"
         },
         {
             "id": "s2",
-            "subjectId": "6",
+            "subjectId": "24CSEN3001",
             "day": "Monday",
-            "startTime": "15:00",
-            "endTime": "16:30",
-            "room": "Sports Hall"
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "434"
         },
         {
             "id": "s3",
-            "subjectId": "2",
-            "day": "Tuesday",
-            "startTime": "10:30",
-            "endTime": "12:00",
-            "room": "Lab 2"
+            "subjectId": "24MECH3331",
+            "day": "Monday",
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "219"
         },
         {
             "id": "s4",
-            "subjectId": "5",
-            "day": "Tuesday",
+            "subjectId": "24CSEN2031",
+            "day": "Monday",
             "startTime": "14:00",
-            "endTime": "15:30",
-            "room": "Studio A"
+            "endTime": "14:50",
+            "room": "435"
         },
         {
             "id": "s5",
-            "subjectId": "3",
-            "day": "Wednesday",
-            "startTime": "13:00",
-            "endTime": "14:30",
-            "room": "Room 105"
+            "subjectId": "ENVS1003",
+            "day": "Monday",
+            "startTime": "15:00",
+            "endTime": "15:50",
+            "room": "435"
         },
         {
             "id": "s6",
-            "subjectId": "1",
-            "day": "Wednesday",
+            "subjectId": "MATH1341",
+            "day": "Tuesday",
             "startTime": "09:00",
-            "endTime": "10:30",
-            "room": "Room 302"
+            "endTime": "09:50",
+            "room": "435"
         },
         {
             "id": "s7",
-            "subjectId": "4",
-            "day": "Thursday",
-            "startTime": "11:00",
-            "endTime": "12:30",
-            "room": "Hall B"
+            "subjectId": "24CSEN2011",
+            "day": "Tuesday",
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "435"
         },
         {
             "id": "s8",
-            "subjectId": "2",
-            "day": "Thursday",
-            "startTime": "09:00",
-            "endTime": "10:30",
-            "room": "Lab 2"
+            "subjectId": "24CSEN2031",
+            "day": "Tuesday",
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "435"
         },
         {
             "id": "s9",
-            "subjectId": "5",
-            "day": "Friday",
-            "startTime": "14:00",
-            "endTime": "15:30",
-            "room": "Studio A"
+            "subjectId": "24MECH3331",
+            "day": "Tuesday",
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "219"
         },
         {
             "id": "s10",
-            "subjectId": "3",
-            "day": "Friday",
-            "startTime": "10:00",
-            "endTime": "11:30",
-            "room": "Room 105"
+            "subjectId": "CLAD1051",
+            "day": "Tuesday",
+            "startTime": "14:00",
+            "endTime": "14:50",
+            "room": "435"
         },
         {
             "id": "s11",
-            "subjectId": "4",
-            "day": "Friday",
-            "startTime": "09:00",
-            "endTime": "10:00",
-            "room": "Hall B"
+            "subjectId": "CLAD1051",
+            "day": "Tuesday",
+            "startTime": "15:00",
+            "endTime": "15:50",
+            "room": "435"
         },
         {
             "id": "s12",
-            "subjectId": "6",
+            "subjectId": "24CSEN3321",
             "day": "Wednesday",
+            "startTime": "09:00",
+            "endTime": "09:50",
+            "room": "435"
+        },
+        {
+            "id": "s13",
+            "subjectId": "MATH1341",
+            "day": "Wednesday",
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "435"
+        },
+        {
+            "id": "s14",
+            "subjectId": "24CSEN3001",
+            "day": "Wednesday",
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "434"
+        },
+        {
+            "id": "s15",
+            "subjectId": "24MECH3331",
+            "day": "Wednesday",
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "219"
+        },
+        {
+            "id": "s16",
+            "subjectId": "24CSEN2031",
+            "day": "Thursday",
+            "startTime": "09:00",
+            "endTime": "09:50",
+            "room": "435"
+        },
+        {
+            "id": "s17",
+            "subjectId": "MATH1341",
+            "day": "Thursday",
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "435"
+        },
+        {
+            "id": "s18",
+            "subjectId": "24CSEN3001P",
+            "day": "Thursday",
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "225"
+        },
+        {
+            "id": "s19",
+            "subjectId": "24CSEN3001P",
+            "day": "Thursday",
+            "startTime": "12:00",
+            "endTime": "12:50",
+            "room": "225"
+        },
+        {
+            "id": "s20",
+            "subjectId": "24CSEN2011",
+            "day": "Thursday",
+            "startTime": "14:00",
+            "endTime": "14:50",
+            "room": "435"
+        },
+        {
+            "id": "s21",
+            "subjectId": "24CSEN2031P",
+            "day": "Friday",
+            "startTime": "08:00",
+            "endTime": "08:50",
+            "room": "431"
+        },
+        {
+            "id": "s22",
+            "subjectId": "24CSEN2031P",
+            "day": "Friday",
+            "startTime": "09:00",
+            "endTime": "09:50",
+            "room": "431"
+        },
+        {
+            "id": "s23",
+            "subjectId": "24CSEN2011",
+            "day": "Friday",
+            "startTime": "10:00",
+            "endTime": "10:50",
+            "room": "435"
+        },
+        {
+            "id": "s24",
+            "subjectId": "24CSEN3001",
+            "day": "Friday",
+            "startTime": "11:00",
+            "endTime": "11:50",
+            "room": "434"
+        },
+        {
+            "id": "s25",
+            "subjectId": "24CSEN3321",
+            "day": "Friday",
+            "startTime": "13:00",
+            "endTime": "13:50",
+            "room": "435"
+        },
+        {
+            "id": "s26",
+            "subjectId": "24CSEN2011P",
+            "day": "Friday",
+            "startTime": "14:00",
+            "endTime": "14:50",
+            "room": "412"
+        },
+        {
+            "id": "s27",
+            "subjectId": "24CSEN2011P",
+            "day": "Friday",
             "startTime": "15:00",
-            "endTime": "16:30",
-            "room": "Sports Hall"
+            "endTime": "15:50",
+            "room": "412"
         }
     ],
-    "attendanceRecords": [
-        {
-            "id": "r1",
-            "subjectId": "1",
-            "date": "2024-10-28",
-            "time": "09:00 AM",
-            "status": "present"
-        },
-        {
-            "id": "r2",
-            "subjectId": "1",
-            "date": "2024-10-24",
-            "time": "09:00 AM",
-            "status": "present"
-        },
-        {
-            "id": "r3",
-            "subjectId": "1",
-            "date": "2024-10-21",
-            "time": "09:00 AM",
-            "status": "present"
-        },
-        {
-            "id": "r4",
-            "subjectId": "1",
-            "date": "2024-10-17",
-            "time": "09:00 AM",
-            "status": "absent"
-        },
-        {
-            "id": "r5",
-            "subjectId": "1",
-            "date": "2024-10-14",
-            "time": "09:00 AM",
-            "status": "present"
-        },
-        {
-            "id": "r6",
-            "subjectId": "1",
-            "date": "2024-10-10",
-            "time": "09:00 AM",
-            "status": "present"
-        },
-        {
-            "id": "r7",
-            "subjectId": "2",
-            "date": "2024-10-29",
-            "time": "10:30 AM",
-            "status": "present"
-        },
-        {
-            "id": "r8",
-            "subjectId": "2",
-            "date": "2024-10-24",
-            "time": "10:30 AM",
-            "status": "present"
-        },
-        {
-            "id": "r9",
-            "subjectId": "2",
-            "date": "2024-10-22",
-            "time": "10:30 AM",
-            "status": "present"
-        },
-        {
-            "id": "r10",
-            "subjectId": "2",
-            "date": "2024-10-17",
-            "time": "10:30 AM",
-            "status": "present"
-        },
-        {
-            "id": "r11",
-            "subjectId": "2",
-            "date": "2024-10-15",
-            "time": "10:30 AM",
-            "status": "absent"
-        },
-        {
-            "id": "r12",
-            "subjectId": "2",
-            "date": "2024-10-10",
-            "time": "10:30 AM",
-            "status": "present"
-        },
-        {
-            "id": "r13",
-            "subjectId": "3",
-            "date": "2024-10-30",
-            "time": "01:00 PM",
-            "status": "absent"
-        },
-        {
-            "id": "r14",
-            "subjectId": "3",
-            "date": "2024-10-25",
-            "time": "10:00 AM",
-            "status": "absent"
-        },
-        {
-            "id": "r15",
-            "subjectId": "3",
-            "date": "2024-10-23",
-            "time": "01:00 PM",
-            "status": "present"
-        },
-        {
-            "id": "r16",
-            "subjectId": "3",
-            "date": "2024-10-18",
-            "time": "10:00 AM",
-            "status": "absent"
-        },
-        {
-            "id": "r17",
-            "subjectId": "3",
-            "date": "2024-10-16",
-            "time": "01:00 PM",
-            "status": "present"
-        },
-        {
-            "id": "r18",
-            "subjectId": "3",
-            "date": "2024-10-11",
-            "time": "10:00 AM",
-            "status": "absent"
-        },
-        {
-            "id": "r19",
-            "subjectId": "4",
-            "date": "2024-10-31",
-            "time": "11:00 AM",
-            "status": "present"
-        },
-        {
-            "id": "r20",
-            "subjectId": "4",
-            "date": "2024-10-25",
-            "time": "09:00 AM",
-            "status": "present"
-        },
-        {
-            "id": "r21",
-            "subjectId": "4",
-            "date": "2024-10-24",
-            "time": "11:00 AM",
-            "status": "present"
-        },
-        {
-            "id": "r22",
-            "subjectId": "4",
-            "date": "2024-10-18",
-            "time": "09:00 AM",
-            "status": "absent"
-        },
-        {
-            "id": "r23",
-            "subjectId": "4",
-            "date": "2024-10-17",
-            "time": "11:00 AM",
-            "status": "present"
-        },
-        {
-            "id": "r24",
-            "subjectId": "5",
-            "date": "2024-10-29",
-            "time": "02:00 PM",
-            "status": "present"
-        },
-        {
-            "id": "r25",
-            "subjectId": "5",
-            "date": "2024-10-25",
-            "time": "02:00 PM",
-            "status": "present"
-        },
-        {
-            "id": "r26",
-            "subjectId": "5",
-            "date": "2024-10-22",
-            "time": "02:00 PM",
-            "status": "present"
-        },
-        {
-            "id": "r27",
-            "subjectId": "5",
-            "date": "2024-10-18",
-            "time": "02:00 PM",
-            "status": "present"
-        },
-        {
-            "id": "r28",
-            "subjectId": "6",
-            "date": "2024-10-28",
-            "time": "03:00 PM",
-            "status": "absent"
-        },
-        {
-            "id": "r29",
-            "subjectId": "6",
-            "date": "2024-10-23",
-            "time": "03:00 PM",
-            "status": "absent"
-        },
-        {
-            "id": "r30",
-            "subjectId": "6",
-            "date": "2024-10-21",
-            "time": "03:00 PM",
-            "status": "present"
-        },
-        {
-            "id": "r31",
-            "subjectId": "6",
-            "date": "2024-10-16",
-            "time": "03:00 PM",
-            "status": "absent"
-        },
-        {
-            "id": "r32",
-            "subjectId": "6",
-            "date": "2024-10-14",
-            "time": "03:00 PM",
-            "status": "present"
-        }
-    ]
+    "attendanceRecords": []
 }

@@ -3,7 +3,6 @@ import { useNavigate } from "react-router";
 import { useApp } from "../context/AppContext";
 import { Info } from "lucide-react";
 
-const goalPresets = [65, 75, 85, 90];
 const iconOptions = [
   { path: "calc", color: "#2563EB", bg: "#eff6ff" },
   { path: "flask", color: "#9333EA", bg: "#faf5ff" },
@@ -19,7 +18,6 @@ export default function AddSubjectPage() {
   const [name, setName] = useState("");
   const [totalClasses, setTotalClasses] = useState(0);
   const [attended, setAttended] = useState(0);
-  const [goal, setGoal] = useState(75);
 
   const isValid = name.trim().length > 0;
   const isDark = settings.darkMode;
@@ -34,7 +32,6 @@ export default function AddSubjectPage() {
       iconPath: randomIcon.path,
       totalClasses,
       attended,
-      goal,
       nextClass: "TBD",
     });
     navigate("/subjects");
@@ -121,64 +118,11 @@ export default function AddSubjectPage() {
           </div>
         </div>
 
-        {/* Attendance Goal */}
-        <div className="flex flex-col gap-4 pt-4">
-          <div className="flex items-end justify-between px-1">
-            <div className="flex flex-col gap-1">
-              <span className="text-[13px] tracking-[0.65px] uppercase text-[#6b7280] dark:text-[#64748b]" style={{ fontWeight: 500 }}>
-                Attendance Goal
-              </span>
-              <span className="text-[14px] text-[#9ca3af] dark:text-[#64748b]" style={{ fontWeight: 400 }}>
-                Minimum target for this subject
-              </span>
-            </div>
-            <span className="text-[30px] text-[#308ce8] dark:text-[#60a5fa]" style={{ fontWeight: 700, lineHeight: "36px" }}>
-              {goal}%
-            </span>
-          </div>
-
-          {/* Slider */}
-          <div className="w-full px-1">
-            <input
-              type="range"
-              min={50}
-              max={100}
-              value={goal}
-              onChange={(e) => setGoal(parseInt(e.target.value))}
-              className="w-full h-[8px] appearance-none rounded-full outline-none cursor-pointer"
-              style={{
-                background: `linear-gradient(to right, ${isDark ? "#60a5fa" : "#308ce8"} ${((goal - 50) / 50) * 100}%, ${isDark ? "rgba(255,255,255,0.08)" : "#e5e7eb"} ${((goal - 50) / 50) * 100}%)`,
-              }}
-            />
-          </div>
-
-          {/* Preset Pills */}
-          <div className="flex gap-2 items-center justify-center pt-2">
-            {goalPresets.map((preset) => (
-              <button
-                key={preset}
-                onClick={() => setGoal(preset)}
-                className={`rounded-full px-[17px] py-[7px] border cursor-pointer text-[13px] ${goal === preset
-                    ? isDark
-                      ? "bg-[rgba(96,165,250,0.1)] border-[rgba(96,165,250,0.2)] text-[#60a5fa]"
-                      : "bg-[rgba(48,140,232,0.1)] border-[rgba(48,140,232,0.2)] text-[#308ce8]"
-                    : isDark
-                      ? "bg-[#1a1a1a] border-[rgba(255,255,255,0.06)] text-[#94a3b8]"
-                      : "bg-white border-[#e5e7eb] text-[#6b7280]"
-                  }`}
-                style={{ fontWeight: goal === preset ? 600 : 500 }}
-              >
-                {preset}%
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* Info Tip */}
         <div className="bg-[rgba(48,140,232,0.05)] dark:bg-[rgba(96,165,250,0.05)] rounded-[12px] border border-[rgba(48,140,232,0.1)] dark:border-[rgba(96,165,250,0.1)] p-4 flex items-start gap-3 mt-2">
           <Info size={18} color={isDark ? "#60a5fa" : "#308CE8"} className="shrink-0 mt-0.5" />
           <p className="text-[13px] text-[#4e7397] dark:text-[#94a3b8] m-0" style={{ fontWeight: 400, lineHeight: "21px" }}>
-            You can always update these numbers later from the subject details page.
+            The semester attendance target ({settings.semesterTarget}%) will apply to this subject automatically.
           </p>
         </div>
       </div>

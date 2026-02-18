@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">tico</string>
+    <string name="title_activity_main">tico</string>
+    <string name="package_name">com.tico.app</string>
+    <string name="custom_url_scheme">com.tico.app</string>
+</resources>

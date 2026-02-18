@@ -1,36 +1,38 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useApp } from "../context/AppContext";
 import {
   MapPin,
   Clock,
   CheckCircle,
   XCircle,
-  Sigma,
-  ScrollText,
-  Monitor,
   ChevronLeft,
   ChevronRight,
+  CalendarOff,
 } from "lucide-react";
 
-const avatarUrl = "https://images.unsplash.com/photo-1758521540968-3af0cc2074a0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx5b3VuZyUyMHN0dWRlbnQlMjB3b21hbiUyMHBvcnRyYWl0JTIwaGVhZHNob3R8ZW58MXx8fHwxNzcxNDI2OTQ3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral";
-
-const iconMap: Record<string, React.ElementType> = {
-  sigma: Sigma,
-  scroll: ScrollText,
-  monitor: Monitor,
-};
-
 const daysOfWeek = ["M", "T", "W", "T", "F", "S", "S"];
+const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
+function formatTime12(time24: string): string {
+  const [h, m] = time24.split(":").map(Number);
+  const period = h >= 12 ? "PM" : "AM";
+  const hour12 = h > 12 ? h - 12 : h === 0 ? 12 : h;
+  return `${hour12.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")} ${period}`;
+}
+
+function toDateStr(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
 export default function TodayPage() {
-  const { todayClasses, markAttendance, settings } = useApp();
+  const { schedule, subjects, attendanceRecords, todayClasses, markAttendance, settings } = useApp();
 
   const now = new Date();
   const [weekOffset, setWeekOffset] = useState(0);
 
   // Calculate the Monday of the offset week
-  const currentDay = now.getDay(); // 0=Sun, 1=Mon
+  const currentDay = now.getDay();
   const mondayOffset = currentDay === 0 ? -6 : 1 - currentDay;
   const baseMonday = new Date(now);
   baseMonday.setDate(now.getDate() + mondayOffset + weekOffset * 7);
@@ -41,7 +43,6 @@ export default function TodayPage() {
     return date;
   });
 
-  // Determine which day is selected (today if viewing current week, otherwise Monday)
   const todayIndex = weekOffset === 0 ? (now.getDay() === 0 ? 6 : now.getDay() - 1) : -1;
   const [selectedIdx, setSelectedIdx] = useState(todayIndex >= 0 ? todayIndex : 0);
 
@@ -51,24 +52,75 @@ export default function TodayPage() {
 
   const isDark = settings.darkMode;
 
-  const isToday = (date: Date) => {
-    return date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
-  };
+  const isToday = (date: Date) =>
+    date.getDate() === now.getDate() && date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+
+  const isSelectedToday = isToday(selectedDate);
+  const isSelectedPast = selectedDate < new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const selectedDayName = dayNames[selectedDate.getDay()];
+  const selectedDateStr = toDateStr(selectedDate);
+
+  // Build classes for the selected date from the schedule
+  const selectedClasses = useMemo(() => {
+    // For today, use the context todayClasses (which already have live statuses)
+    if (isSelectedToday) {
+      return todayClasses;
+    }
+
+    // For other dates, build from schedule
+    const dayEntries = schedule
+      .filter((s) => s.day === selectedDayName)
+      .sort((a, b) => a.startTime.localeCompare(b.startTime));
+
+    return dayEntries
+      .map((entry) => {
+        const subject = subjects.find((s) => s.id === entry.subjectId);
+        if (!subject) return null;
+
+        // Look up attendance record for this subject on this date
+        const record = attendanceRecords.find(
+          (r) => r.subjectId === entry.subjectId && r.date === selectedDateStr
+        );
+
+        let status: "present" | "absent" | "pending" | "marked" = "pending";
+        if (record) {
+          status = record.status === "present" ? "marked" : "absent";
+        } else if (isSelectedPast) {
+          status = "pending"; // past but no record → show as unmarked
+        }
+
+        return {
+          id: entry.id,
+          subjectId: entry.subjectId,
+          name: subject.name,
+          room: entry.room,
+          startTime: entry.startTime,
+          endTime: formatTime12(entry.endTime),
+          iconColor: subject.iconColor,
+          iconBg: subject.iconBg,
+          iconPath: subject.iconPath,
+          status,
+        };
+      })
+      .filter((c): c is NonNullable<typeof c> => c !== null);
+  }, [isSelectedToday, todayClasses, schedule, subjects, attendanceRecords, selectedDayName, selectedDateStr, isSelectedPast]);
 
   return (
-    <div className="flex flex-col items-start w-full">
+    <div className="flex flex-col items-start w-full min-h-full bg-[#fafafa] dark:bg-[#0a0a0a] pb-[100px]">
       {/* Header Section */}
-      <div className="bg-white dark:bg-[#0a0a0a] w-full z-10">
-        <div className="flex flex-col gap-4 px-6 pt-12 pb-4">
+      <div className="bg-white dark:bg-[#0a0a0a] w-full z-10 sticky top-0">
+        <div className="flex flex-col gap-4 px-6 pt-14 pb-4">
           {/* Title Row */}
           <div className="flex items-center justify-between w-full">
             <div className="flex flex-col gap-1">
               <h1 className="text-[30px] tracking-[-0.75px] text-[#111827] dark:text-white m-0" style={{ fontWeight: 700, lineHeight: "36px" }}>
-                Today
+                {isSelectedToday ? "Today" : selectedDayName}
               </h1>
-            </div>
-            <div className="rounded-full size-[44px] overflow-hidden shadow-[0px_0px_0px_2px_white,0px_4px_6px_-1px_rgba(0,0,0,0.1)] dark:shadow-[0px_0px_0px_1px_rgba(255,255,255,0.1)]">
-              <img src={avatarUrl} alt="Avatar" className="size-full object-cover" />
+              {!isSelectedToday && (
+                <span className="text-[13px] text-[#94a3b8] dark:text-[#64748b]" style={{ fontWeight: 500 }}>
+                  {displayMonth} {selectedDate.getDate()}, {displayYear}
+                </span>
+              )}
             </div>
           </div>
 
@@ -138,9 +190,17 @@ export default function TodayPage() {
 
       {/* Timeline */}
       <div className="w-full px-6 pt-6 flex flex-col">
-        {todayClasses.map((cls, idx) => {
-          const Icon = iconMap[cls.iconPath] || Sigma;
-          const isLast = idx === todayClasses.length - 1;
+        {selectedClasses.length === 0 && (
+          <div className="flex flex-col items-center justify-center py-16 gap-4">
+            <CalendarOff size={48} color={isDark ? "#334155" : "#cbd5e1"} />
+            <span className="text-[16px] text-[#94a3b8] dark:text-[#475569]" style={{ fontWeight: 500 }}>
+              No classes on {selectedDayName}
+            </span>
+          </div>
+        )}
+
+        {selectedClasses.map((cls, idx) => {
+          const isLast = idx === selectedClasses.length - 1;
           const isPending = cls.status === "pending";
           const isMarked = cls.status === "marked";
           const isAbsent = cls.status === "absent";
@@ -185,7 +245,7 @@ export default function TodayPage() {
                     className="rounded-full size-[40px] flex items-center justify-center"
                     style={{ backgroundColor: isDark ? `${cls.iconBg}22` : cls.iconBg }}
                   >
-                    <Icon size={16} color={cls.iconColor} />
+                    <div className="rounded-full size-[8px]" style={{ backgroundColor: cls.iconColor }} />
                   </div>
                 </div>
 
@@ -196,8 +256,8 @@ export default function TodayPage() {
                   </span>
                 </div>
 
-                {/* Attendance Buttons */}
-                {isPending && (
+                {/* Attendance Buttons — only for today */}
+                {isSelectedToday && isPending && (
                   <div className="flex gap-3 pt-1">
                     <button
                       onClick={() => markAttendance(cls.id, "present")}
@@ -237,6 +297,17 @@ export default function TodayPage() {
                       <XCircle size={15} color="#EF4444" fill="#EF4444" />
                       <span className="text-[14px] text-[#EF4444]" style={{ fontWeight: 600 }}>
                         Marked Absent
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Past date with no record */}
+                {isSelectedPast && isPending && (
+                  <div className="flex justify-center pt-1">
+                    <div className="bg-[#f8fafc] dark:bg-[rgba(255,255,255,0.03)] rounded-full px-6 h-[40px] flex items-center justify-center gap-2 border border-[#e2e8f0] dark:border-[rgba(255,255,255,0.06)]">
+                      <span className="text-[13px] text-[#94a3b8] dark:text-[#475569]" style={{ fontWeight: 500 }}>
+                        Not Recorded
                       </span>
                     </div>
                   </div>

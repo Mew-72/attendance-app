@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from "react-router";
 import { useApp } from "../context/AppContext";
-import { ChevronLeft, Calendar, Plus, Pencil } from "lucide-react";
+import { ChevronLeft, Pencil } from "lucide-react";
 import { useState } from "react";
 
 export default function SubjectDetailPage() {
@@ -12,6 +12,7 @@ export default function SubjectDetailPage() {
 
   const subject = subjects.find((s) => s.id === id);
   const isDark = settings.darkMode;
+  const goal = settings.semesterTarget;
 
   if (!subject) {
     return (
@@ -26,9 +27,9 @@ export default function SubjectDetailPage() {
       ? Math.round((subject.attended / subject.totalClasses) * 100)
       : 0;
   const missed = subject.totalClasses - subject.attended;
-  const requiredForGoal = Math.ceil((subject.goal / 100) * subject.totalClasses);
-  const canMiss = subject.attended - requiredForGoal;
-  const isSafe = percentage >= subject.goal;
+  const requiredForGoal = Math.ceil((goal / 100) * subject.totalClasses);
+  const canMiss = Math.max(0, subject.attended - requiredForGoal);
+  const isSafe = percentage >= goal;
 
   const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -335,13 +336,6 @@ function EditClassesModal({
               Classes Attended
             </label>
             <div className="flex items-center gap-3">
-              {/* <button
-                onClick={() => setAttended((v) => Math.max(0, v - 1))}
-                className="size-[44px] rounded-[14px] border border-[#e2e8f0] dark:border-[rgba(255,255,255,0.1)] bg-white dark:bg-[#0a0a0a] flex items-center justify-center cursor-pointer text-[20px] text-[#0f172a] dark:text-white"
-                style={{ fontWeight: 600 }}
-              >
-                −
-              </button> */}
               <input
                 type="number"
                 value={attended}
@@ -349,13 +343,6 @@ function EditClassesModal({
                 className="flex-1 text-center text-[24px] bg-[#f8fafc] dark:bg-[#0a0a0a] border border-[#e2e8f0] dark:border-[rgba(255,255,255,0.1)] rounded-[14px] py-3 text-[#0f172a] dark:text-white outline-none"
                 style={{ fontWeight: 700 }}
               />
-              {/* <button
-                onClick={() => setAttended((v) => Math.min(v + 1, total))}
-                className="size-[44px] rounded-[14px] border border-[#e2e8f0] dark:border-[rgba(255,255,255,0.1)] bg-white dark:bg-[#0a0a0a] flex items-center justify-center cursor-pointer text-[20px] text-[#0f172a] dark:text-white"
-                style={{ fontWeight: 600 }}
-              >
-                +
-              </button> */}
             </div>
           </div>
 
@@ -365,13 +352,6 @@ function EditClassesModal({
               Total Classes
             </label>
             <div className="flex items-center gap-3">
-              {/* <button
-                onClick={() => setTotal((v) => Math.max(attended, v - 1))}
-                className="size-[44px] rounded-[14px] border border-[#e2e8f0] dark:border-[rgba(255,255,255,0.1)] bg-white dark:bg-[#0a0a0a] flex items-center justify-center cursor-pointer text-[20px] text-[#0f172a] dark:text-white"
-                style={{ fontWeight: 600 }}
-              >
-                −
-              </button> */}
               <input
                 type="number"
                 value={total}
@@ -379,13 +359,6 @@ function EditClassesModal({
                 className="flex-1 text-center text-[24px] bg-[#f8fafc] dark:bg-[#0a0a0a] border border-[#e2e8f0] dark:border-[rgba(255,255,255,0.1)] rounded-[14px] py-3 text-[#0f172a] dark:text-white outline-none"
                 style={{ fontWeight: 700 }}
               />
-              {/* <button
-                onClick={() => setTotal((v) => v + 1)}
-                className="size-[44px] rounded-[14px] border border-[#e2e8f0] dark:border-[rgba(255,255,255,0.1)] bg-white dark:bg-[#0a0a0a] flex items-center justify-center cursor-pointer text-[20px] text-[#0f172a] dark:text-white"
-                style={{ fontWeight: 600 }}
-              >
-                +
-              </button> */}
             </div>
           </div>
         </div>

@@ -39,10 +39,10 @@ export default function SubjectsPage() {
   const isDark = settings.darkMode;
 
   return (
-    <div className="flex flex-col items-start w-full">
+    <div className="flex flex-col items-start w-full min-h-full bg-[#fafafa] dark:bg-[#0a0a0a] pb-[100px]">
       {/* Header */}
       <div className="backdrop-blur-[6px] bg-[rgba(246,247,248,0.8)] dark:bg-[rgba(10,10,10,0.85)] w-full pb-px sticky top-0 z-10 border-b border-[#e2e8f0] dark:border-[rgba(255,255,255,0.06)]">
-        <div className="flex flex-col gap-1 px-5 pt-12 pb-4">
+        <div className="flex flex-col gap-1 px-5 pt-14 pb-4">
           <div className="flex items-center justify-between w-full">
             <div className="flex flex-col gap-1">
               <span className="text-[12px] tracking-[0.6px] uppercase text-[#94a3b8] dark:text-[#64748b]" style={{ fontWeight: 600 }}>

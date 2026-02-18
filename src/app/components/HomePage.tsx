@@ -1,12 +1,15 @@
 import { useNavigate } from "react-router";
 import { useApp } from "../context/AppContext";
-import { Bell, TrendingUp, AlertTriangle, Target, ArrowRight } from "lucide-react";
+import { Bell, TrendingUp, AlertTriangle, BookOpen, ArrowRight } from "lucide-react";
 
-const avatarUrl = "https://images.unsplash.com/photo-1758521540968-3af0cc2074a0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx5b3VuZyUyMHN0dWRlbnQlMjB3b21hbiUyMHBvcnRyYWl0JTIwaGVhZHNob3R8ZW58MXx8fHwxNzcxNDI2OTQ3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral";
+import logoImg from "../../assets/logo.jpeg";
+const avatarUrl = logoImg;
 
 export default function HomePage() {
-  const { subjects, settings } = useApp();
+  const { subjects, settings, schedule } = useApp();
   const navigate = useNavigate();
+
+  const goal = settings.semesterTarget;
 
   const totalAttended = subjects.reduce((sum, s) => sum + s.attended, 0);
   const totalClasses = subjects.reduce((sum, s) => sum + s.totalClasses, 0);
@@ -14,7 +17,7 @@ export default function HomePage() {
 
   const atRiskSubjects = subjects.filter((s) => {
     const pct = s.totalClasses > 0 ? (s.attended / s.totalClasses) * 100 : 100;
-    return pct < s.goal;
+    return pct < goal;
   });
 
   const now = new Date();
@@ -22,20 +25,29 @@ export default function HomePage() {
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const dayName = days[now.getDay()].toUpperCase();
   const monthName = months[now.getMonth()].toUpperCase();
+  const todayDayName = days[now.getDay()];
 
   const isDark = settings.darkMode;
 
+  // Count today's classes from schedule
+  const todayClassCount = schedule.filter((s) => s.day === todayDayName).length;
+
+  // Calculate how many total classes can be skipped across all subjects
+  const totalSkippable = subjects.reduce((sum, s) => {
+    if (goal <= 0 || s.totalClasses === 0) return sum;
+    const canSkip = Math.floor((s.attended * 100) / goal - s.totalClasses);
+    return sum + Math.max(0, canSkip);
+  }, 0);
+
   // Calculate how many classes can be skipped for a subject while staying at/above goal
-  const getSkippableClasses = (attended: number, total: number, goal: number) => {
+  const getSkippableClasses = (attended: number, total: number) => {
     if (goal <= 0 || total === 0) return 0;
-    // After skipping n more classes: attended / (total + n) >= goal/100
-    // n <= (attended * 100 / goal) - total
     const canSkip = Math.floor((attended * 100) / goal - total);
     return Math.max(0, canSkip);
   };
 
   return (
-    <div className="flex flex-col items-start w-full">
+    <div className="flex flex-col items-start w-full min-h-full bg-[#fafafa] dark:bg-[#0a0a0a] pb-[100px] pt-8">
       {/* Header */}
       <div className="w-full px-6 pt-10 pb-6">
         <div className="flex items-center justify-between w-full">
@@ -44,7 +56,7 @@ export default function HomePage() {
               {dayName}, {monthName} {now.getDate()}
             </span>
             <h1 className="text-[24px] tracking-[-0.6px] text-[#0f172a] dark:text-white m-0" style={{ fontWeight: 700, lineHeight: "32px" }}>
-              Good morning, Alex
+              Good morning, Mayank
             </h1>
           </div>
           <div className="flex gap-3 items-center">
@@ -52,7 +64,7 @@ export default function HomePage() {
               <Bell size={18} color="#64748B" />
             </div>
             <div className="rounded-full size-[44px] overflow-hidden shadow-[0px_0px_0px_2px_white,0px_4px_6px_-1px_rgba(0,0,0,0.1)] dark:shadow-[0px_0px_0px_1px_rgba(255,255,255,0.1)]">
-              <img src={avatarUrl} alt="Avatar" className="size-full object-cover" />
+              <img src={avatarUrl} alt="Avatar" className="size-full object-cover object-top" />
             </div>
           </div>
         </div>
@@ -80,13 +92,16 @@ export default function HomePage() {
               </svg>
             </div>
           </div>
-          <div className="mt-4">
+          <div className="mt-4 flex items-center gap-3">
             <div className="bg-[#ecfdf5] dark:bg-[rgba(16,185,129,0.1)] rounded-full px-3 py-1 inline-flex items-center gap-[6px]">
               <TrendingUp size={12} color={isDark ? "#34d399" : "#059669"} strokeWidth={3} />
               <span className="text-[12px] tracking-[0.3px] text-[#059669] dark:text-[#34d399]" style={{ fontWeight: 700 }}>
-                +2% progress
+                Target: {goal}%
               </span>
             </div>
+            <span className="text-[12px] text-[#94a3b8] dark:text-[#64748b]" style={{ fontWeight: 500 }}>
+              {totalAttended}/{totalClasses} classes
+            </span>
           </div>
         </div>
 
@@ -115,28 +130,29 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Goal Card */}
+          {/* Today's Classes Card (replaces Goal card) */}
           <div className="flex-1 bg-white dark:bg-[#1a1a1a] rounded-[36px] p-5 border border-[#f1f5f9] dark:border-transparent shadow-sm dark:shadow-none flex flex-col justify-between aspect-square">
             <div className="flex flex-col gap-4">
               <div className="bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.1)] rounded-[20px] size-[40px] flex items-center justify-center">
-                <Target size={17} color="#60A5FA" />
+                <BookOpen size={17} color="#60A5FA" />
               </div>
               <span className="text-[11px] tracking-[1.1px] uppercase text-[#94a3b8] dark:text-[#64748b]" style={{ fontWeight: 700 }}>
-                Goal
+                Today
               </span>
             </div>
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2">
               <div className="flex items-baseline gap-1">
                 <span className="text-[24px] tracking-[-0.6px] text-[#0f172a] dark:text-white" style={{ fontWeight: 700, lineHeight: "32px" }}>
-                  75%
+                  {todayClassCount}
                 </span>
-                <span className="text-[10px] text-[#94a3b8] dark:text-[#64748b]" style={{ fontWeight: 500 }}>target</span>
+                <span className="text-[10px] text-[#94a3b8] dark:text-[#64748b]" style={{ fontWeight: 500 }}>
+                  class{todayClassCount !== 1 ? "es" : ""}
+                </span>
               </div>
-              <div className="bg-[#f1f5f9] dark:bg-[rgba(255,255,255,0.05)] h-[10px] rounded-full overflow-hidden">
-                <div
-                  className="bg-[#60a5fa] dark:bg-[#3b82f6] h-full rounded-full"
-                  style={{ width: `${Math.min(100, (overallPercentage / 75) * 100)}%` }}
-                />
+              <div className="bg-[#ecfdf5] dark:bg-[rgba(16,185,129,0.1)] rounded-full px-2 py-[3px] inline-flex items-center gap-1 w-fit">
+                <span className="text-[11px] text-[#059669] dark:text-[#34d399]" style={{ fontWeight: 600 }}>
+                  {totalSkippable} skip{totalSkippable !== 1 ? "s" : ""} left
+                </span>
               </div>
             </div>
           </div>
@@ -152,8 +168,8 @@ export default function HomePage() {
 
           {subjects.map((subject) => {
             const pct = subject.totalClasses > 0 ? Math.round((subject.attended / subject.totalClasses) * 100) : 0;
-            const canSkip = getSkippableClasses(subject.attended, subject.totalClasses, subject.goal);
-            const isAtRisk = pct < subject.goal;
+            const canSkip = getSkippableClasses(subject.attended, subject.totalClasses);
+            const isAtRisk = pct < goal;
 
             return (
               <div
@@ -213,7 +229,7 @@ export default function HomePage() {
                     </div>
                   )}
                   <span className="text-[11px] text-[#94a3b8] dark:text-[#64748b]" style={{ fontWeight: 500 }}>
-                    Goal: {subject.goal}%
+                    Target: {goal}%
                   </span>
                 </div>
               </div>

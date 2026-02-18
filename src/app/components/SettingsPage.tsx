@@ -1,18 +1,61 @@
 import { useNavigate } from "react-router";
 import { useApp } from "../context/AppContext";
-import { ChevronLeft, ChevronRight, Moon, HelpCircle, MessageSquare } from "lucide-react";
+import { ChevronLeft, ChevronRight, Moon, HelpCircle, MessageSquare, Download, Upload } from "lucide-react";
+import { useRef } from "react";
 
 export default function SettingsPage() {
   const navigate = useNavigate();
-  const { settings, updateSettings } = useApp();
+  const { settings, updateSettings, subjects, attendanceRecords, schedule, importData } = useApp();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const isDark = settings.darkMode;
 
+  const handleExport = () => {
+    const data = {
+      subjects,
+      schedule,
+      attendanceRecords,
+      settings,
+      exportedAt: new Date().toISOString(),
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `tico-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const data = JSON.parse(event.target?.result as string);
+        if (data.subjects && data.attendanceRecords) {
+          importData(data);
+          alert("Data imported successfully!");
+        } else {
+          alert("Invalid backup file. Missing required data.");
+        }
+      } catch {
+        alert("Failed to parse the file. Please select a valid JSON backup.");
+      }
+    };
+    reader.readAsText(file);
+    // Reset so the same file can be re-selected
+    e.target.value = "";
+  };
+
   return (
-    <div className="flex flex-col items-start w-full min-h-full bg-[#f8f9fa] dark:bg-[#0a0a0a]">
+    <div className="flex flex-col items-start w-full min-h-full bg-[#f8f9fa] dark:bg-[#0a0a0a] pb-[100px]">
       {/* Header */}
       <div className="w-full backdrop-blur-[12px] bg-[rgba(246,247,248,0.8)] dark:bg-[rgba(10,10,10,0.85)] sticky top-0 z-10">
-        <div className="flex flex-col gap-[7px] px-5 pt-12 pb-4">
+        <div className="flex flex-col gap-[7px] px-5 pt-14 pb-4">
           <div className="flex items-center justify-between w-full">
             <button
               onClick={() => navigate(-1)}
@@ -102,6 +145,65 @@ export default function SettingsPage() {
             <p className="text-[13px] text-[#8e8e93] dark:text-[#64748b] m-0" style={{ fontWeight: 400, lineHeight: "17.88px" }}>
               Set the minimum attendance required for your semester exams. We'll track your progress and notify you if you're below this threshold.
             </p>
+          </div>
+        </div>
+
+        {/* Data Management */}
+        <div className="flex flex-col">
+          <span className="text-[12px] tracking-[0.6px] uppercase text-[#8e8e93] dark:text-[#64748b] px-4 pb-2" style={{ fontWeight: 500 }}>
+            Data Management
+          </span>
+          <div className="bg-white dark:bg-[#1a1a1a] rounded-[12px] border border-[rgba(0,0,0,0.05)] dark:border-[rgba(255,255,255,0.06)] shadow-sm dark:shadow-none overflow-hidden">
+            {/* Export */}
+            <button
+              onClick={handleExport}
+              className="w-full flex items-center justify-between p-4 min-h-[52px] bg-transparent border-none cursor-pointer text-left"
+            >
+              <div className="flex items-center gap-3">
+                <div className="bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.1)] rounded-[6px] size-[28px] flex items-center justify-center">
+                  <Download size={15} color={isDark ? "#60a5fa" : "#308CE8"} />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-[17px] text-black dark:text-white" style={{ fontWeight: 400 }}>
+                    Export Data
+                  </span>
+                  <span className="text-[12px] text-[#94a3b8] dark:text-[#64748b]" style={{ fontWeight: 400 }}>
+                    Save a backup as JSON
+                  </span>
+                </div>
+              </div>
+              <ChevronRight size={10} color={isDark ? "#64748b" : "#94A3B8"} strokeWidth={3} />
+            </button>
+
+            <div className="border-t border-[#f1f5f9] dark:border-[rgba(255,255,255,0.06)]" />
+
+            {/* Import */}
+            <button
+              onClick={() => fileInputRef.current?.click()}
+              className="w-full flex items-center justify-between p-4 min-h-[52px] bg-transparent border-none cursor-pointer text-left"
+            >
+              <div className="flex items-center gap-3">
+                <div className="bg-[#f0fdf4] dark:bg-[rgba(22,163,74,0.1)] rounded-[6px] size-[28px] flex items-center justify-center">
+                  <Upload size={15} color={isDark ? "#34d399" : "#16A34A"} />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-[17px] text-black dark:text-white" style={{ fontWeight: 400 }}>
+                    Import Data
+                  </span>
+                  <span className="text-[12px] text-[#94a3b8] dark:text-[#64748b]" style={{ fontWeight: 400 }}>
+                    Restore from a JSON backup
+                  </span>
+                </div>
+              </div>
+              <ChevronRight size={10} color={isDark ? "#64748b" : "#94A3B8"} strokeWidth={3} />
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json"
+              onChange={handleImport}
+              className="hidden"
+            />
           </div>
         </div>
 
@@ -220,10 +322,10 @@ export default function SettingsPage() {
 
           <div className="flex flex-col gap-1 items-center pb-4">
             <span className="text-[13px] text-[#8e8e93] dark:text-[#64748b] text-center" style={{ fontWeight: 500 }}>
-              Attendance Tracker v1.2.0
+              Tico v1.0.0
             </span>
             <span className="text-[11px] text-[#cbd5e1] dark:text-[#475569] text-center" style={{ fontWeight: 400 }}>
-              Build 30421
+              Build 1
             </span>
           </div>
         </div>
